@@ -6,7 +6,62 @@
 /*   By: ayelkadi <ayelkadi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 15:24:29 by ayelkadi          #+#    #+#             */
-/*   Updated: 2026/11/10 15:24:30 by ayelkadi         ###   ########.fr       */
+/*   Updated: 2026/11/16 10:29:42 by ayelkadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
+char	*ft_strjoin(char const *s1, char const *s2)
+{
+	char	*str;
+	size_t	t;
+
+	t = ft_strlen(s1) + ft_strlen(s2) + 1;
+	str = malloc(t);
+	if (str == NULL)
+		return (NULL);
+	ft_strlcpy(str, s1, t);
+	ft_strlcat(str, s2, t);
+	return (str);
+}
+
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
+
+{
+	size_t	d;
+	size_t	s;
+	size_t	i;
+
+	d = 0;
+	s = 0;
+	i = 0;
+	while (dst[d])
+		d++;
+	while (src[s])
+		s++;
+	if (size <= d)
+		return (s + size);
+	while (src[i] && (d + i) < (size - 1))
+	{
+		dst[d + i] = src[i];
+		i++;
+	}
+	dst[d + i] = '\0';
+	return (s + d);
+}
+
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
+{
+	size_t	i;
+
+	i = 0;
+	if (size == 0)
+		return (ft_strlen(src));
+	while (src[i] != '\0' && i < size - 1)
+	{
+		dst[i] = src[i];
+		i++;
+	}
+	dst[i] = '\0';
+	return (ft_strlen(src));
+}
