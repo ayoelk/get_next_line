@@ -6,7 +6,7 @@
 /*   By: ayelkadi <ayelkadi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 15:24:31 by ayelkadi          #+#    #+#             */
-/*   Updated: 2026/11/16 16:08:12 by ayelkadi         ###   ########.fr       */
+/*   Updated: 2026/11/16 16:09:55 by ayelkadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ char	*ft_substr(char const *s)
 	char *str;
 
 	i = 0;
-	str = malloc(ft_strlen(s) + 2);
+	str = malloc(ft_linelen(s) + 2);
 
 	
 	while(s[i] && s[i]!= '\n')
