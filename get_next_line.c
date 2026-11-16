@@ -6,124 +6,126 @@
 /*   By: ayelkadi <ayelkadi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 15:24:31 by ayelkadi          #+#    #+#             */
-/*   Updated: 2026/11/16 16:19:42 by ayelkadi         ###   ########.fr       */
+/*   Updated: 2026/11/16 16:30:32 by ayelkadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int ft_backn(char *str)
+static int	ft_backn(char *str)
 {
-	int i;
-	i = 0;
-	if(str == NULL)
-	{
-		return(0);
-	}
-	while(str[i])
-	{
-		if(str[i] != '\n')
-		{
-			i++;
-		}
-		if(str[i] == '\n')
-		{
-			return(1);
-		}
-	}
-	return(0);
-}
-
-size_t	ft_linelen(const char *str)
-{
-	size_t	i;
+	int	i;
 
 	i = 0;
-	while (str[i] != '\0' && str[i] != '\n')
+	if (str == NULL)
+		return (0);
+	while (str[i])
 	{
+		if (str[i] == '\n')
+			return (1);
 		i++;
 	}
-	return (i);
+	return (0);
 }
 
-char	*ft_substr(char const *s)
+static char	*ft_substr(char const *s)
 {
-	int i;
-	char *str;
+	int		i;
+	char	*str;
 
 	i = 0;
 	str = malloc(ft_linelen(s) + 2);
-
-	
-	while(s[i] && s[i]!= '\n')
+	if (str == NULL)
+		return (NULL);
+	while (s[i] && s[i] != '\n')
 	{
 		str[i] = s[i];
 		i++;
 	}
-	if(s[i] == '\n')
-		{
+	if (s[i] == '\n')
+	{
 		str[i] = s[i];
 		i++;
-		}
+	}
 	str[i] = '\0';
-	
-	return(str);
+	return (str);
 }
 
-static char *ft_rest(char *str)
+static char	*ft_rest(char *str)
 {
-	int i;
-	int j;
-	int c;
-	int k;
-	char *rest;
+	int		i;
+	int		j;
+	char	*rest;
 
-	j = 0;
 	i = 0;
-	c = i;
-	
-	while(str[i] != '\n')
-	{
+	while (str[i] && str[i] != '\n')
 		i++;
+	if (str[i] == '\0' || str[i + 1] == '\0')
+	{
+		free(str);
+		return (NULL);
 	}
 	i++;
-	k = i;
-	while(str[k] != '\0')
+	rest = malloc(ft_strlen(str + i) + 1);
+	if (rest == NULL)
 	{
-		c++;
-		k++;
+		free(str);
+		return (NULL);
 	}
-	rest = malloc(c + 1);
-	while(str[i] != '\0')
-	{
-		rest[j] = str[i];
-		i++;
-		j++;
-	}
+	j = 0;
+	while (str[i])
+		rest[j++] = str[i++];
 	rest[j] = '\0';
-	return(rest);
-	
+	free(str);
+	return (rest);
+}
 
+static char	*ft_read(int fd, char *stash)
+{
+	char	*cpy;
+	char	*tmp;
+	int		g;
+
+	cpy = malloc(BUFFER_SIZE + 1);
+	g = 1;
+	if (cpy == NULL)
+		g = -1;
+	while (g > 0 && ft_backn(stash) == 0)
+	{
+		g = read(fd, cpy, BUFFER_SIZE);
+		if (g < 0)
+			break ;
+		cpy[g] = '\0';
+		tmp = stash;
+		stash = ft_strjoin(stash, cpy);
+		free(tmp);
+	}
+	free(cpy);
+	if (g < 0)
+	{
+		free(stash);
+		return (NULL);
+	}
+	return (stash);
 }
 
 char	*get_next_line(int fd)
 {
-	static char *stash;
-	char * cpy;
-	int g;
-	char * res;
+	static char	*stash;
+	char		*res;
 
-	cpy = malloc(BUFFER_SIZE + 1);
-
-	while(ft_backn(stash) == 0)
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	stash = ft_read(fd, stash);
+	if (stash == NULL)
+		return (NULL);
+	if (stash[0] == '\0')
 	{
-		g = read(fd,cpy,BUFFER_SIZE);
-		cpy[g] = '\0';
-		stash = ft_strjoin(stash,cpy);
+		free(stash);
+		stash = NULL;
+		return (NULL);
 	}
 	res = ft_substr(stash);
 	stash = ft_rest(stash);
-	return(res);
+	return (res);
 }
-
-
