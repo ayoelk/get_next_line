@@ -6,7 +6,7 @@
 /*   By: ayelkadi <ayelkadi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 15:24:31 by ayelkadi          #+#    #+#             */
-/*   Updated: 2026/11/16 16:09:55 by ayelkadi         ###   ########.fr       */
+/*   Updated: 2026/11/16 16:18:03 by ayelkadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,10 @@ int ft_backn(char *str)
 {
 	int i;
 	i = 0;
-
+	if(str[i] == NULL)
+	{
+		return(0);
+	}
 	while(str[i])
 	{
 		if(str[i] != '\n')
