@@ -6,7 +6,7 @@
 /*   By: ayelkadi <ayelkadi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 15:24:31 by ayelkadi          #+#    #+#             */
-/*   Updated: 2026/11/16 15:54:03 by ayelkadi         ###   ########.fr       */
+/*   Updated: 2026/11/16 16:08:12 by ayelkadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int ft_backn(char *str)
 	return(0);
 }
 
-size_t	ft_strlen(const char *str)
+size_t	ft_linelen(const char *str)
 {
 	size_t	i;
 
