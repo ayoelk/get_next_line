@@ -6,10 +6,11 @@
 /*   By: ayelkadi <ayelkadi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 15:24:29 by ayelkadi          #+#    #+#             */
-/*   Updated: 2026/11/16 10:29:42 by ayelkadi         ###   ########.fr       */
+/*   Updated: 2026/11/16 15:51:43 by ayelkadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "get_next_line.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {

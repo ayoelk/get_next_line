@@ -6,9 +6,11 @@
 /*   By: ayelkadi <ayelkadi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 15:24:31 by ayelkadi          #+#    #+#             */
-/*   Updated: 2026/11/16 11:29:27 by ayelkadi         ###   ########.fr       */
+/*   Updated: 2026/11/16 15:54:03 by ayelkadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "get_next_line.h"
 
 int ft_backn(char *str)
 {
@@ -108,11 +110,11 @@ char	*get_next_line(int fd)
 	int g;
 	char * res;
 
-	cpy = malloc(BUFFE_size + 1);
+	cpy = malloc(BUFFER_SIZE + 1);
 
 	while(ft_backn(stash) == 0)
 	{
-		g = read(fd,cpy,BUFFER_size);
+		g = read(fd,cpy,BUFFER_SIZE);
 		cpy[g] = '\0';
 		stash = ft_strjoin(stash,cpy);
 	}
