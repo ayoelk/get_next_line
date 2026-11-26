@@ -6,7 +6,7 @@
 /*   By: ayelkadi <ayelkadi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 15:24:31 by ayelkadi          #+#    #+#             */
-/*   Updated: 2026/11/24 13:24:04 by ayelkadi         ###   ########.fr       */
+/*   Updated: 2026/11/26 18:44:11 by ayelkadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,8 +83,7 @@ static char	*ft_rest(char *str)
 static char	*ft_read(int fd, char *stash)
 {
 	char	*cpy;
-	char	*tmp;
-	int		g;
+	ssize_t	g;
 
 	cpy = malloc(BUFFER_SIZE + 1);
 	g = 1;
@@ -96,9 +95,9 @@ static char	*ft_read(int fd, char *stash)
 		if (g < 0)
 			break ;
 		cpy[g] = '\0';
-		tmp = stash;
 		stash = ft_strjoin(stash, cpy);
-		free(tmp);
+		if (stash == NULL)
+			break ;
 	}
 	free(cpy);
 	if (g < 0)
@@ -126,6 +125,12 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	res = ft_substr(stash);
+	if (res == NULL)
+	{
+		free(stash);
+		stash = NULL;
+		return (NULL);
+	}
 	stash = ft_rest(stash);
 	return (res);
 }
